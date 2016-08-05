@@ -24,6 +24,11 @@ The first step is an initial segmentation of the original, or "whole," map into 
 
 Mask creation for subtraction maps tends to require several trial-and-error iterations in order to correctly include the desired regions and surrounding negative densities, while still excluding the non-desired regions. Boolean operations combining different masks may be helpful/required.
 
+## FRC normalization
+Reconstructed densities represent averages of the information contained in many projection images of individual particles, yet subtraction will be performed only on the individual particles. Projections of the subtraction map are filtered using the CTF parameters of each particle, but may still differ subtly from any individual particle.
+
+EMAN2 provides an "optimal" subtraction routine in which the Fourier Ring Correlation (FRC) is used to normalize the CTF-filtered subtraction projections on a per-particle basis. Although the algorithm cannot correct for large changes in intensity scale or dynamic range, it provides slightly better results in practice than direct subtraction. However, since correlations only take values in [0, 1], the FRC normalization *only makes projections weaker* before subtraction. Thus, some systematic under-subtraction may result, but this is much less severe in general than over-subtraction.
+
 ## Running the program
 Running `projection_subtraction.py` without arguments, or with the `--help` option, produces the following usage information:
 
@@ -60,7 +65,7 @@ Most of these options are fairly self-explanatory.
  * `--high-cutoff FREQ` ignore frequencies above FREQ in [0, 0.5] during FRC normalization (low pass).
  * `--no-frc` skip FRC normalization entirely (directly subtract CTF-filtered projections of SUBMAP).
  * `--original` indicates that the original particles should be written out alongside the subtracted particles. This option is convenient if the original particles will be used later and should have similar stack file names and matching particle indices to the subtracted particles.
- * `--nproc NPROC` is the number of parallel processes to run using `pathos.multiprocessing.Pool`. If the option is not given, or is 1, program will run in serial. Due to limitations in the `Pool` object, `Ctrl-\`, rather than `Ctrl-C', may be required to kill the program if multiprocessing is used. It is recommended to use 1 - 1.5 times the available thread pipelines (e.g. use 8 - 12 for a 4-core CPU with hyperthreading).
+ * `--nproc NPROC` is the number of parallel processes to run using `pathos.multiprocessing.Pool`. If the option is not given, or is 1, program will run in serial. Due to limitations in the `Pool` object, `Ctrl-\`, rather than `Ctrl-C`, may be required to kill the program if multiprocessing is used. It is recommended to use 1 - 1.5 times the available thread pipelines (e.g. use 8 - 12 for a 4-core CPU with hyperthreading).
  * `--maxpart MAXPART` Limits the number of particles in output .mrcs image stacks to MAXPART. Massive particle stacks are unwieldy, and stacks with > 65 kiloparticles cannot be processed using EMAN2. 4096 is a reasonable value.
  * `--loglevel LOGLEVEL` specifies a standard logging level for console output (DEBUG, INFO, WARNING, ERROR). The default is WARNING. If DEBUG is specified, a number of intermediate image files will be written to disk.
     
