@@ -8,8 +8,9 @@ Maps can have their handedness exchanged using the so-called "Z-flip," in which 
 Certain tasks, such as map preparation for projection subtraction, may require fitting an atomic model directly into raw output maps. Unfortunately, there is no simple command to Z-flip an atomic model, in the case where the raw map is "backwards." Instead, the following method has been developed:
 
 1. Run UCSF Chimera, open raw map and atomic model coordinates.
-2. Tools > Genera > IDLE.
-3. Replace the `0` in `openModels.list()[0]` with the appropriate model specifier, then copy and paste:
++ Tools > Genera > IDLE.
++ Replace the `0` in `openModels.list()[0]` with the appropriate model specifier, then copy and paste:
+
 
     
     m = chimera.openModels.list()[0]
