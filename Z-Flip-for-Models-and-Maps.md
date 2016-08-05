@@ -11,12 +11,12 @@ Certain tasks, such as map preparation for projection subtraction, may require f
 2. Tools > Genera > IDLE.
 3. Replace the `0` in `openModels.list()[0]` with the appropriate model specifier, then copy and paste:
 
-
+    
     m = chimera.openModels.list()[0]
     for a in m.atoms:
         crd = a.coord()
         crd.z = 0 - crd.z
         a.setCoord(crd)
-
+    
 
 The atomic model will be flipped, and may then be fit into the flipped density map. Chimera is unable to properly display backwards helices, so the model will appear strange, but the coordinates will be correct.
