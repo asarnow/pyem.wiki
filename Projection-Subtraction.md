@@ -14,7 +14,7 @@ The key points are 1) the subtraction map must have the same relative scale as t
 
 The first step is an initial segmentation of the original, or "whole," map into two pieces. One part will be subtracted, the other part represents what will be retained. The initial segmentation can be performed either manually, using a volume editing tool (e.g. UCSF Chimera volume eraser), or automatically based on distance from components of an atomic model. The later method is preferred, because it requires less time and user interaction, and simplifies retention of negative density values. If the former method is used, start from step 5.
 
-1. Fit atomic model in whole density. (Z-flip if necessary).
+1. Fit atomic model in whole density. ([Z-flip](https://github.com/asarnow/pyem/wiki/Z-Flip-for-Models-and-Maps) if necessary).
 + Select model region corresponding to desired subtraction density.
 + Select density (e.g. with Chimera color zone tool) based on distance from selection model components.
 + Split map.
