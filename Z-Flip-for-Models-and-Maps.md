@@ -16,5 +16,5 @@ Certain tasks, such as map preparation for projection subtraction, may require f
         crd = a.coord()
         crd.z = 0 - crd.z
         a.setCoord(crd)
-    
+
 The atomic model will be flipped, and may then be fit into the flipped density map. Chimera is unable to properly display backwards helices, so the model will appear strange, but the coordinates will be correct.
