@@ -20,7 +20,7 @@ The first step is an initial segmentation of the original, or "whole," map into 
 + Split map.
 + Mask the *non-selected* density (i.e. the part to be kept after subtraction), using Relion or another tool.
 + Subtract this masked, *non-selected* density from the original map, thus recreating the subtraction map *including* any negative densities.
-+ Generously mask the remaining density, again taking care to include negative map regions, to yield the final subtraction map.
++ <strikethrough>Generously mask the remaining density, again taking care to include negative map regions, to yield the final subtraction map</strikethrough>.
 
 Mask creation for subtraction maps tends to require several trial-and-error iterations in order to correctly include the desired regions and surrounding negative densities, while still excluding the non-desired regions. Boolean operations combining different masks may be helpful/required.
 
