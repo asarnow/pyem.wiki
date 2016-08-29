@@ -30,8 +30,8 @@ You can now install any packages your code requires EMAN2's Python's site-packag
 
 ```
 EMAN2/Python/bin/pip install numpy scipy matplotlib seaborn pandas
-pip install git+https://github.com/uqfoundation/pathos
-pip install git+https://github.com/asarnow/pyem
+EMAN2/Python/bin/pip install git+https://github.com/uqfoundation/pathos
+EMAN2/Python/bin/pip install git+https://github.com/asarnow/pyem
 ```
 
 At this point you can use the Pyem command line programs and Pyem library modules after activating the EMAN2 virtual environment.
