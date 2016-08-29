@@ -1,9 +1,9 @@
-# Using EMAN2 as a library
+# EMAN2 as a library
 EMAN is a popular software suite for electron microscopy. It is built around `EMAN2` and `sparx` Python libraries, which are themselves very useful in developing new software tools for EM. Pyem has relies extensively on functionality provided by the `EMAN2` and `sparx` modules.
 
 Unfortunately, compiling EMAN2 and installing it in an existing Python environment is rather involved. Instead, we recommend enhancing the Python distribution included with the EMAN2 binaries, so that it functions as a full-blown Python environment.
 
-# Turn EMAN2's Python into a virtual environment
+# EMAN2 Python virtual environment
 The first step is to alter EMAN2's Python to function like a [virtual environment](https://virtualenv.pypa.io/en/stable/).
 
 ```
@@ -13,6 +13,8 @@ chmod 775 activate  # Make the script executable.
 ```
 
 You can now switch to EMAN2's Python using `. EMAN2/bin/activate` (or `source EMAN2/bin/activate`), and switch back to the system Python using `deactivate`.
+
+As a bonus, the activation script also configures PATH, etc. to run the EMAN2 binaries. Whenever the `(EMAN2)` command prompt string is present, all `e2*.py` programs will be available (`e2display.py`, etc.).
 
 # Install setuptools and update pip
 EMAN2's Python doesn't ship with setuptools or pip.
