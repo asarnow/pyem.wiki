@@ -17,3 +17,14 @@ You can now switch to EMAN2's Python using `. EMAN2/bin/activate` (or `source EM
 # Install setuptools and update pip
 EMAN2's Python doesn't ship with setuptools.
 
+```
+EMAN2/bin/activate
+easy_install pip
+EMAN2/Python/bin/pip install --upgrade pip
+```
+
+# Install dependencies
+```
+EMAN2/Python/bin/pip install numpy scipy matplotlib seaborn pandas
+pip install git+https://github.com/uqfoundation/pathos
+```
