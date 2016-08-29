@@ -15,7 +15,7 @@ chmod 775 activate  # Make the script executable.
 You can now switch to EMAN2's Python using `. EMAN2/bin/activate` (or `source EMAN2/bin/activate`), and switch back to the system Python using `deactivate`.
 
 # Install setuptools and update pip
-EMAN2's Python doesn't ship with setuptools.
+EMAN2's Python doesn't ship with setuptools or pip.
 
 ```
 EMAN2/bin/activate
@@ -24,7 +24,12 @@ EMAN2/Python/bin/pip install --upgrade pip
 ```
 
 # Install dependencies
+You can now install any packages your code requires EMAN2's Python's site-packages. To install pyem:
+
 ```
 EMAN2/Python/bin/pip install numpy scipy matplotlib seaborn pandas
 pip install git+https://github.com/uqfoundation/pathos
+pip install git+https://github.com/asarnow/pyem
 ```
+
+At this point you can use the Pyem command line programs and Pyem library modules after activating the EMAN2 virtual environment.
