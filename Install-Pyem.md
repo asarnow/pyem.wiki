@@ -8,8 +8,7 @@ The first step is to alter EMAN2's Python to function like a [virtual environmen
 
 ```
 cd EMAN2/bin  # Include path to the EMAN2 installation.
-wget http://github.com/asarnow/pyem/  # Download the activation BASH script.
-chmod 775 activate  # Make the script executable.
+wget https://github.com/asarnow/pyem/blob/master/angdist.py  # Download the activation BASH script.
 ```
 
 You can now switch to EMAN2's Python using `. EMAN2/bin/activate` (or `source EMAN2/bin/activate`), and switch back to the system Python using `deactivate`.
