@@ -1,4 +1,4 @@
-# Convert cryoSPARC metadata to Relion STAR format
+## Convert cryoSPARC metadata to Relion STAR format
 
 The first step is to convert the cryoSPARC metadata, in a custom .csv format, to the Relion STAR format. This may take a few minutes for large datasets, because the two programs use totally different 3D pose representations.
 
@@ -19,7 +19,9 @@ cd relion_project_directory
 csparc2star.py --data-path Import/job005/original_particle_stack.mrcs ...
 ```
 
-# Merge micrograph information with new STAR file
+If you don't need to re-extract, you can stop here. If you plan on doing any processing that requires micrograph-level information - that is, micrograph names and particles coordinates - then continue on to the next section.
+
+## Merge micrograph information with new STAR file
 
 The second step is to merge the micrograph names and particle coordinates, from the original STAR file used to create the cryoSPARC dataset, into our new STAR file. The `star.py` tool will employ its "smart merge" capability to ensure the particles are correctly associated, even if the order has been changed.
 
