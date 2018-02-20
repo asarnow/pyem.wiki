@@ -17,8 +17,7 @@ Because EMAN2.2 includes `pip`, you can now immediately install any packages you
 ```
 git clone https://github.com/asarnow/pyem.git
 cd pyem
-pip install -r requirements.txt
-python setup.py install
+pip install -e .
 ```
 
 At this point you can add the Pyem command line programs to your PATH, or call them in-place.
