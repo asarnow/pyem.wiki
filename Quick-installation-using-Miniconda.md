@@ -7,8 +7,8 @@ Choose an installation location for Miniconda and accept the license agreement. 
 
 Assuming you don't modify your `.bashrc`, make sure you have no `PYTHONPATH` variable and then source the `activate` script to enter the Miniconda environment.
 
-   unset PYTHONPATH
-   . /path/to/miniconda2/bin/activate
+    unset PYTHONPATH
+    . /path/to/miniconda2/bin/activate
 
 Now we can clone and install pyem.
 
