@@ -1,3 +1,5 @@
+**Use these instructions only if EMAN2.2 is the sole available Python distribution in your environment!**
+
 # EMAN2 as a library
 EMAN is a popular software suite for electron microscopy. It is built around `EMAN2` and `sparx` Python libraries, which are themselves very useful in developing new software tools for EM. Pyem has relies extensively on functionality provided by the `EMAN2` and `sparx` modules.
 
