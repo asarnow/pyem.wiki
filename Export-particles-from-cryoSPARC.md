@@ -15,7 +15,7 @@ different 3D pose representations. More information for specific use cases may b
 ##### Table of Contents
 + [Add particle extraction parameters](#merge-micrograph-information-with-new-star-file)
 + [Add path for single-stack data](#add-path-for-single-stack-data)
-+ [Understanding classification results](#understanding-classification-reults)
++ [Understanding classification results](#understanding-classification-results)
 + [Why do Relion and cryoSPARC results look different?](#why-do-relion-and-cryosparc-results-look-different)
 
 ***
