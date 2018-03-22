@@ -1,3 +1,6 @@
+# **Deprecated**
+*These instructions are no longer preferred. Please use the [up-to-date instructions](https://github.com/asarnow/pyem/wiki/Install-pyem) instead.*
+
 **Use these instructions only if EMAN2.2 is the sole available Python distribution in your environment!**
 
 # EMAN2 as a library
