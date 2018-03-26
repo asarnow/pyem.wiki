@@ -58,8 +58,10 @@ csparc2star.py --data-path Import/job005/original_particle_stack.mrcs ...
 ## Understanding classification results
 
 By default, particles are assigned to their maximum probability class.
+
 Using `--minphic T`, particles with class membership probability less than
 the threshold T (a value between 0 and 1) will be dropped from the output.
+
 Adding `--keep-bad` will assign these "low-confidence" particles to class 0,
 a dummy class incompatible with Relion, instead of dropping them from the output. 
 
