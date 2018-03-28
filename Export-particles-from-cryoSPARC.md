@@ -23,15 +23,23 @@ different 3D pose representations. More information for specific use cases may b
 
 ## Add particle extraction parameters
 
+The `--copy-micrograph-coordinates` argument will merge micrograph names and
+particle coordinates from the original STAR file used to create the
+cryoSPARC dataset back into the converted STAR file.
+
+```
+csparc2star.py --copy-micrograph-coordinates original_particles.star cryosparc_exp_etc.csv from_cryosparc.star
+```
+
 The pyem `star.py` command
 
 ```
 star.py --copy-micrograph-coordinates original_particles.star from_cryosparc.star from_csparc_with_coords.star
 ```
 
-will merge micrograph names and particle coordinates from the original STAR file
-used to create the cryoSPARC dataset with the converted STAR file.
-The `star.py` tool has "smart merge" capability to ensure the particles are correctly
+can also be used to do the same thing after the fact.
+
+The "smart merge" capability in pyem ensures that the particles are correctly
 associated, even if their order has been changed or some particles have been removed.
 
 The final star file - `from_csparc_with_coords.star` in the example - can now be imported
