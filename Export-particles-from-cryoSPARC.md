@@ -80,7 +80,7 @@ a dummy class incompatible with Relion, instead of dropping them from the output
 **2D**
 * During 2D classification w/ alignment the angles, shifts and classifications from cryoSPARC are not used (only selected particles matter)
 * During 2D classification w/out alignment Relion uses the angles and shifts, but the selected particles may be different
-* By default, cryoSPARC ignores low-confidence particles in the output (same as `csparc2star.py --minphic 0.9 --drop-bad`)
+* By default, cryoSPARC ignores low-confidence particles in the output (same as `csparc2star.py --minphic 0.9`)
 * Relion marginalizes over poses, cryoSPARC does not (by default)
 * Relion makes full passes (by default), cryoSPARC uses minibatches
 * Relion and cryoSPARC use different default parameters (normalization strategy, circular mask sizes, sampling points, maximum resolution, etc.)
