@@ -3,10 +3,10 @@
 The command
 
 ```
-csparc2star.py cryosparc_exp_etc.csv from_cryosparc.star
+csparc2star.py cryosparc_exp_etc.cs from_cryosparc.star
 ```
 
-will convert cryoSPARC metadata, in a custom .csv format, to the Relion STAR format.
+will convert cryoSPARC metadata to the Relion STAR format.
 This may take a few minutes for large datasets, because the two programs use totally
 different 3D pose representations. More information for specific use cases may be found below.
 
@@ -22,6 +22,15 @@ different 3D pose representations. More information for specific use cases may b
 
 
 ## Add particle extraction parameters
+
+### Particles extracted in cryoSPARC
+
+Certain parameters, including particle coordinates, are present in a separate .cs file
+called a passthrough.
+
+Use the `--passthrough` argument to give `csparc2star.py` access to these additional parameters.
+
+### Particles extracted outside cryoSPARC
 
 The `--copy-micrograph-coordinates` argument will merge micrograph names and
 particle coordinates from the original STAR file used to create the
