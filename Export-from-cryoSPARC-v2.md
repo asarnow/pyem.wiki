@@ -48,6 +48,13 @@ star.py --copy-micrograph-coordinates original_particles.star from_cryosparc.sta
 
 can also be used to do the same thing after the fact.
 
+CryoSPARC may also replace imported particle paths with its own symlinks.
+These can be reverted in a converted .star file using a command like:
+
+```
+sed -i 's/J9\/imported/Extract\/job010/g' <csparc.star>
+```
+
 The "smart merge" capability in pyem ensures that the particles are correctly
 associated, even if their order has been changed or some particles have been removed.
 
