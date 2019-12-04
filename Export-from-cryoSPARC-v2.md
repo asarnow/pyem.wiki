@@ -13,46 +13,43 @@ different 3D pose representations. More information for specific use cases may b
 ***
 
 ##### Table of Contents
-+ [Add particle extraction parameters](#add-particle-extraction-parameters)
++ [Missing parameters](#missing-parameters)
 + [Add path for single-stack data](#add-path-for-single-stack-data)
 + [Understanding classification results](#understanding-classification-results)
 + [Why do Relion and cryoSPARC results look different?](#why-do-relion-and-cryosparc-results-look-different)
 
 ***
 
-
-## Add particle extraction parameters
+## Missing parameters
 
 ### Particles extracted in cryoSPARC
 
-Certain parameters, including particle coordinates, are present in a separate .cs file
-called a passthrough.
+Certain particle parameters are found in separate "passthrough" .cs files, or in .cs files from other jobs in the workspace (e.g. coordinates for re-extraction). In order to include these parameters, simply add the relevant .cs files to the `csparc2star.py` command before the output file:
 
-Use the `--passthrough` argument to give `csparc2star.py` access to these additional parameters.
+```
+csparc2star.py cryosparc_exp_etc.cs aux1.cs aux2.cs from_cryosparc.star
+```
+
+The particles will be matched by there workspace-specific UIDs, and any information missing in the main .cs file will be taken from the auxiliary .cs files. Priority is given to the first .cs file in the list containing a parameter.
+
+**If you have trouble** getting this to work, you can first export the job from within cryoSPARC. The .cs file in the exported job directory will already have all the particle parameters merged, and you can then convert that single .cs file.
 
 ### Particles extracted outside cryoSPARC
 
-The `--copy-micrograph-coordinates` argument will merge micrograph names and
+For particles extracted outside cryoSPARC (e.g. in Relion), we can recover the extra parameters from the .star file used for import.
+
+First, we need to revert the cryoSPARC import paths in the converted .star file:
+
+```
+sed -i 's/J9\/imported/Extract\/job010/g' <csparc.star>
+```
+
+The `star.py` command can then merge micrograph names and
 particle coordinates from the original STAR file used to create the
 cryoSPARC dataset back into the converted STAR file.
 
 ```
-csparc2star.py --copy-micrograph-coordinates original_particles.star cryosparc_exp_etc.csv from_cryosparc.star
-```
-
-The pyem `star.py` command
-
-```
 star.py --copy-micrograph-coordinates original_particles.star from_cryosparc.star from_csparc_with_coords.star
-```
-
-can also be used to do the same thing after the fact.
-
-CryoSPARC may also replace imported particle paths with its own symlinks.
-These can be reverted in a converted .star file using a command like:
-
-```
-sed -i 's/J9\/imported/Extract\/job010/g' <csparc.star>
 ```
 
 The "smart merge" capability in pyem ensures that the particles are correctly
@@ -60,6 +57,8 @@ associated, even if their order has been changed or some particles have been rem
 
 The final star file - `from_csparc_with_coords.star` in the example - can now be imported
 back into Relion, and used for extraction of refined particles or other processing.
+
+There are many .star file merging features in `star.py`, which can be used to fill in other parameters aside from the micrograph coordinates. See `star.py --help` for details.
 
 ## Add path for single-stack data
 
