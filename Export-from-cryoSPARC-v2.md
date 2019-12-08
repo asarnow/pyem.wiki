@@ -30,7 +30,7 @@ Certain particle parameters are found in separate "passthrough" .cs files, or in
 csparc2star.py cryosparc_exp_etc.cs aux1.cs aux2.cs from_cryosparc.star
 ```
 
-The particles will be matched by there workspace-specific UIDs, and any information missing in the main .cs file will be taken from the auxiliary .cs files. Priority is given to the first .cs file in the list containing a parameter.
+The particles will be matched by their workspace-specific UIDs, and any information missing in the main .cs file will be taken from the auxiliary .cs files. Priority is given to the first .cs file in the list containing a parameter.
 
 **If you have trouble** getting this to work, you can first export the job from within cryoSPARC. The .cs file in the exported job directory will already have all the particle parameters merged, and you can then convert that single .cs file.
 
