@@ -13,12 +13,30 @@ different 3D pose representations. More information for specific use cases may b
 ***
 
 ##### Table of Contents
++ [Relion project setup](#relion-project)
 + [Missing parameters](#missing-parameters)
 + [Add path for single-stack data](#add-path-for-single-stack-data)
 + [Understanding classification results](#understanding-classification-results)
 + [Why do Relion and cryoSPARC results look different?](#why-do-relion-and-cryosparc-results-look-different)
 
 ***
+
+## Relion project setup
+
+A converted .star file will contains paths for the cryoSPARC particle extraction job. To account for these paths, you can create a mock directory in your Relion project that matches the extraction job, and then make symbolic links to the actual particle stacks. Relion also requires particle stacks to have a .mrcs extension rather than .mrc, so the links must also be renamed. Finally, you can edit the converted .star file and use it normally via the Relion GUI.
+
+Here's a complete example assuming the cryoSPARC project is P10, the extraction job is J313, and the refinement for converting particle parameters is J315:
+
+```
+cd relion-project
+mkdir -p J313/extract
+cd J313/extract
+ln -s /path/to/cryosparc/P10/J313/extract/*.mrc -t .
+rename .mrc .mrcs *.mrc
+cd ../..
+csparc2star.py /path/to/cryosparc/P10/J315/cryosparc_P10_J315_009_particles.cs from_csparc.star
+sed -i 's/particles.mrc/particles.mrcs/g' from_csparc.star
+```
 
 ## Missing parameters
 
