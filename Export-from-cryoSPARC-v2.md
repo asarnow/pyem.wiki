@@ -34,7 +34,7 @@ cd J313/extract
 ln -s /path/to/cryosparc/P10/J313/extract/*.mrc -t .
 rename .mrc .mrcs *.mrc
 cd ../..
-csparc2star.py /path/to/cryosparc/P10/J315/cryosparc_P10_J315_009_particles.cs from_csparc.star
+csparc2star.py /path/to/cryosparc/P10/J315/cryosparc_P10_J315_009_particles.cs /path/to/cryosparc/P10/J315/P10_J315_passthrough_particles.cs from_csparc.star
 sed -i 's/particles.mrc/particles.mrcs/g' from_csparc.star
 ```
 
