@@ -1,6 +1,34 @@
-# Method 1: Relion-style paths.
+# Movie export function.
 
-This method works by creating a lot of symlinks to simplify the paths read by Relion. It really works!
+In order to export per-movie .star files, `csparc2star.py` has a new set of arguments.
+ * `--movie` will output in per-movie .star files instead of a particle or micrograph star file
+ * The output should be an existing directory instead of a .star file
+ * If a .star file is given before the output directory, than an overall micrograph fill will be written as well
+ * `--micrograph-path <path>` can be used to rewrite paths in the output files.
+
+For example, this command will generate per-movie .star files in the directory MovieExport/Movies as well as a MovieExport/corrected_micrographs.star, all using paths into the original cryoSPARC project:
+
+`csparc2star.py P502/J616/J616_passthrough_exposures.cs MovieExport/corrected_micrographs.star MovieExport/Movies`
+
+CTF parameters may not be stored in the same .cs file as the motion correction parameters, thus you may need to provide both an exposures.cs and the a passthrough_exposures.cs. Whichever has the motion correction parameters must come first on the command line. For my live exposure export jobs, the passthrough must come first, it has the motion correction information.
+
+The micrographs.star file can also be created after the fact with `mcstar.py`.
+
+# Method 1: cryoSPARC project paths
+
+Here we use paths from within the cryoSPARC project. This is the simplest method as long we can reference files directly in the cryoSPARC project.
+
+```
+ln -s /path/to/cryosparc/P502 P502
+mkdir -p Star MovieExport/Movies Postprocess/j640
+csparc2star.py --movie P502/J616/J616_passthrough_exposure.cs P502/J616/exposures.cs MovieExport/corrected_mics.star MovieExport/Movies
+csparc2star.py --inverty P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640.star
+relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask volume_mask_fsc.mrc
+```
+
+# Method 2: Relion-style paths.
+
+This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location.
 
 ```
 # Make a new relion project dir (if necessary).
@@ -19,10 +47,8 @@ cd Movies
 ln -s /path/to/movies/*.tif -t .
 ln -s /path/to/movies/GainRef.mrc -t .
 cd ..
-# Generate per-movie star files.
-csparc2star.py --movie --micrograph-path Movies/ P502/J616/J616_passthrough_exposure.cs MovieExport/Movies
-# Compile a corrected_micrographs.star
-mcstar.py -b 1 -ac 0.1 -cs 2.7 -kv 300 --apix 0.843 --nodw MovieExport/Movies/ MovieExport/corrected_micrographs.star
+# Generate per-movie star files & corrected_micrographs.star.
+csparc2star.py --movie --micrograph-path Movies/ P502/J616/J616_passthrough_exposure.cs P502/J616/J616_exposures.cs MovieExport/corrected_micrographs.star MovieExport/Movies
 # Generate particle star file, with new micrograph paths.
 csparc2star.py --inverty --micrograph-path MovieExport/Movies P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640_export.star
 # Copy the volumes needed for Postprocess (or use full paths).
@@ -32,18 +58,4 @@ cp P502/J640/J640_009_volume_mask_fsc.mrc Masks/
 relion_postprocess --i Maps/J640_009_volume_map_half_A.mrc --i2 Maps/J640_009_volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask Masks/J640_009_volume_mask_fsc.mrc
 # Now we can run Bayesian Polishing.
 # The inputs are the particle .star file, the corrected_micrographs.star, and the postprocess.star.
-```
-
-# Method 2: cryoSPARC project paths
-
-Here we try to use paths from within the cryoSPARC project. Seems to fail when Relion looks for micrographs and .star files in the same directory (even though the correct relative paths are available).
-
-This might only be an issue because of mcstar.py not reading the real micrograph paths. Will revisit when mcstar.py call is eliminated or mcstar.py is made more sophisticated.
-
-```
-ln -s /path/to/cryosparc/P502 P502
-mkdir -p Star MovieExport/Movies Postprocess/j640
-csparc2star.py --movie P502/J616/J616_passthrough_exposure.cs P502/J616/exposures.cs MovieExport/corrected_mics.star MovieExport/Movies
-csparc2star.py --inverty P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640.star
-relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask volume_mask_fsc.mrc
 ```
