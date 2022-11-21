@@ -1,4 +1,4 @@
-# Prepare Relion project
+# Method 1: Relion-style paths.
 
 This method works by creating a lot of symlinks to simplify the paths read by Relion.
 
