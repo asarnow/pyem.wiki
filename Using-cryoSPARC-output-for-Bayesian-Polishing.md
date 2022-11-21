@@ -10,7 +10,7 @@ For example, this command will generate per-movie .star files in the directory M
 
 `csparc2star.py --movies P502/J616/J616_passthrough_exposures.cs MovieExport/corrected_micrographs.star MovieExport/Movies`
 
-CTF parameters may not be stored in the same .cs file as the motion correction parameters, thus you may need to provide both an exposures.cs and the a passthrough_exposures.cs. Whichever has the motion correction parameters must come first on the command line. For my live exposure export jobs, the passthrough must come first, it has the motion correction information.
+CTF parameters may not be stored in the same .cs file as the motion correction parameters, thus you may need to provide both an exposures.cs and the a passthrough_exposures.cs. Whichever has the motion correction parameters must come first on the command line. For my live exposure export jobs, the passthrough must come first, it has the motion correction information. You can figure out which files to use by looking for 'rigid_motion' on the exposure job output tab.
 
 The micrographs.star file can also be created after the fact with `mcstar.py`.
 
