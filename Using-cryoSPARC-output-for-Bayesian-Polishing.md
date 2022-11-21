@@ -1,4 +1,4 @@
-# Movie export function.
+# Movie export function
 
 In order to export per-movie .star files, `csparc2star.py` has a new set of arguments.
  * `--movie` will output in per-movie .star files instead of a particle or micrograph star file
