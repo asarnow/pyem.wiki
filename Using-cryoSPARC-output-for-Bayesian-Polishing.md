@@ -46,5 +46,5 @@ mkdir -p Star MovieExport/Movies Postprocess/j640
 csparc2star.py --movie P502/J616/J616_passthrough_exposure.cs MovieExport/Movies
 mcstar.py -b 1 -ac 0.1 -cs 2.7 -kv 300 --apix 0.843 --nodw MovieExport/Movies/ MovieExport/corrected_micrographs.star
 csparc2star.py --inverty P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640.star
-
+relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask volume_mask_fsc.mrc
 ```
