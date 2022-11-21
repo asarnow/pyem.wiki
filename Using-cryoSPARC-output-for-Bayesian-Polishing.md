@@ -26,9 +26,9 @@ csparc2star.py --inverty P502/J640_009_particles.cs P502/J640_passthrough_partic
 relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask volume_mask_fsc.mrc
 ```
 
-# Method 2: Relion-style paths.
+# Method 2: Relion-style paths
 
-This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location.
+This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location. It should work with movies imported by Relion. (Though if you have run MotionCorr or Motioncor2 through Relion itself, there is no need for `--movies` - in that case you can always do polishing only using the exported particle coordinates and refinements).
 
 ```
 # Make a new relion project dir (if necessary).
