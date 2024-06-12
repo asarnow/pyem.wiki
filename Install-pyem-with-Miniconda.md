@@ -21,7 +21,7 @@ Now create a new conda environment for pyem, and install the dependencies:
     conda create -n pyem
     conda activate pyem
     conda install numpy scipy matplotlib seaborn numba pandas natsort
-    conda install -c conda-forge pyfftw healpy pathos
+    conda install -c conda-forge pyfftw healpy pathos starfile
 
 # Install pyem
 
