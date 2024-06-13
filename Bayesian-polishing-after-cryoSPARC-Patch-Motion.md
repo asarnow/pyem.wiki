@@ -1,7 +1,8 @@
 ##### Table of Contents
-+ [Method 0: Use Relion instead](#relion-project)
-+ [Missing parameters](#missing-parameters)
-+ [Add path for single-stack data](#add-path-for-single-stack-data)
++ [Method 0: Use Relion instead](#method--1)
++ [Export movies with csparc2star.py](#movie-export)
++ [Method 1: Inside cryoSPARC project](#method-1)
++ [Method 2: In a separate Relion project](#method-2)
 
 # Method -1: Use reference-based motion correction in cryoSPARC
 
