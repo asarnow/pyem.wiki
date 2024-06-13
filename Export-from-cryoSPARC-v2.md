@@ -30,7 +30,7 @@ See below for more details.
 
 A converted .star file will contains paths for the cryoSPARC particle extraction job. To account for these paths, you can create a mock directory in your Relion project that matches the extraction job, and then make symbolic links to the actual particle stacks. Relion also requires particle stacks to have a .mrcs extension rather than .mrc, so the links must also be renamed. Finally, you can edit the converted .star file and use it normally via the Relion GUI.
 
-Here's a complete example:
+Here's a complete example for a refinement job. Other job types may have slightly different file names, make sure the desired files on your system are being used.
 
 ```
 PROJECT=/path/to/cryosparc/P10
