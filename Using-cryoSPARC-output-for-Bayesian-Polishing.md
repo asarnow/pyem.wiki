@@ -1,3 +1,18 @@
+# Method 0: Use Relion instead
+
+The most surefire way to run Bayesian polishing is to use Relion's own motion correction implementation (aka RelionCorr).
+This is the only way to use local (patch) motion trajectories rather than whole-frame trajectories to initialize Bayesian polishing.
+
+ * Run Relion MotionCorr job using "Relion's own implementation"
+ * Export particles with `csparc2star.py --inverty --flipy --strip-uid --micrograph-path <MotionCorr output dir>`
+ * Extract these particles in Relion, import them to cryoSPARC, run a refinement (or refine in Relion, skip to PostProcess)
+ * Optional: import MotionCorr micrographs to cryoSPARC and run Patch CTF, then use Patch CTF Extract to reset particle CTFs
+ * Export this refinement with `csparc2star.py --strip-uid --copy-micrograph-coordinates <original export star>`
+ * Post-process the refinement outputs
+ * Run Bayesian polishing using the MotionCorr job, the final exported particle .star, and the post-processing output
+ * Always run one extra round of 2D classification after Bayesian polishing
+ * For me polishing usually improve the resolution by ~0.1-0.2Å over Patch Motion, but RelionCorr usually gives ~0.2Å worse resolution than Patch Motion
+
 # Movie export function
 
 In order to export per-movie .star files, `csparc2star.py` has a new set of arguments.
@@ -50,7 +65,7 @@ cd ..
 # Generate per-movie star files & corrected_micrographs.star.
 csparc2star.py --movie --micrograph-path Movies/ P502/J616/J616_passthrough_exposure.cs P502/J616/J616_exposures.cs MovieExport/corrected_micrographs.star MovieExport/Movies
 # Generate particle star file, with new micrograph paths.
-csparc2star.py --inverty --micrograph-path MovieExport/Movies P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640_export.star
+csparc2star.py --inverty --flipy --micrograph-path MovieExport/Movies P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640_export.star
 # Copy the volumes needed for Postprocess (or use full paths).
 cp P502/J640/J640_009_volume_map.mrc P502/J640/J640_009_volume_map_half_A.mrc P502/J640/J640_009_volume_map_half_B.mrc Maps/
 cp P502/J640/J640_009_volume_mask_fsc.mrc Masks/
