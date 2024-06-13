@@ -1,8 +1,8 @@
 ##### Table of Contents
-+ [Method 0: Use Relion instead](#method--1)
-+ [Export movies with csparc2star.py](#movie-export)
-+ [Method 1: Inside cryoSPARC project](#method-1)
-+ [Method 2: In a separate Relion project](#method-2)
++ [Method 0: Use Relion instead](#method-1-use-cryosparc)
++ [Export movies with csparc2star.py](#movie-export-with-csparc2star.py)
++ [Method 1: Inside cryoSPARC project](#method-1-cryosparc-project-paths)
++ [Method 2: In a separate Relion project](#method-2-relion-style-paths)
 
 # Method -1: Use cryoSPARC
 
