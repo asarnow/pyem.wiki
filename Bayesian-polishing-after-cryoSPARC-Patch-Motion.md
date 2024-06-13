@@ -1,3 +1,8 @@
+##### Table of Contents
++ [Method 0: Use Relion instead](#relion-project)
++ [Missing parameters](#missing-parameters)
++ [Add path for single-stack data](#add-path-for-single-stack-data)
+
 # Method -1: Use reference-based motion correction in cryoSPARC
 
 A "reference-based motion correction" job has been introduced in cryoSPARC, which is similar to Bayesian particle polishing in Relion. Consider giving it a try!
