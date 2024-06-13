@@ -1,4 +1,4 @@
-##### Table of Contents
+# Table of Contents
 + [Method -1: Use cryoSPARC](#method--1-use-cryosparc)
 + [Method 0: Use Relion instead](#method-0-use-relion-instead)
 + [Export movies with csparc2star.py](#movie-export-with-csparc2star.py)
