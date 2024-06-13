@@ -3,12 +3,15 @@
 The command
 
 ```
-csparc2star.py cryosparc_exp_etc.cs from_cryosparc.star
+csparc2star.py particles.cs passthrough_particles.cs particles.star
 ```
 
-will convert cryoSPARC metadata to the Relion STAR format.
-This may take a few minutes for large datasets, because the two programs use totally
-different 3D pose representations. More information for specific use cases may be found below.
+will convert metadata from a cryoSPARC job to the Relion STAR format.
+By default particle coordinates will be transformed for extraction in Relion. If the coordinates will be used in cryoSPARC (e.g. after importing particles selected with Class3D) then you must use `--inverty`. If the particle coordinates, alignments, or CTF values obtained from cryoSPARC Patch Motion outputs will be used with Relion on RelionCorr or MotionCor3 outputs, which are upside-down, then you must use both `--inverty` (to adjust the coordinates) and `--flipy` (to adjust alignments and CTF values).
+
+The program can also create micrograph .star files from cryoSPARC jobs with exposure outputs.
+
+See below for more details.
 
 ***
 
@@ -25,17 +28,21 @@ different 3D pose representations. More information for specific use cases may b
 
 A converted .star file will contains paths for the cryoSPARC particle extraction job. To account for these paths, you can create a mock directory in your Relion project that matches the extraction job, and then make symbolic links to the actual particle stacks. Relion also requires particle stacks to have a .mrcs extension rather than .mrc, so the links must also be renamed. Finally, you can edit the converted .star file and use it normally via the Relion GUI.
 
-Here's a complete example assuming the cryoSPARC project is P10, the extraction job is J313, and the refinement for converting particle parameters is J315:
+Here's a complete example:
 
 ```
+PROJECT=/path/to/cryosparc/P10
+JOB=J313
+LASTITER=009
+
 cd relion-project
-mkdir -p J313/extract
-cd J313/extract
-ln -s /path/to/cryosparc/P10/J313/extract/*.mrc -t .
+mkdir -p $JOB/extract
+cd $JOB/extract
+ln -s /$JOB/extract/*.mrc -t .
 rename .mrc .mrcs *.mrc
 cd ../..
-csparc2star.py /path/to/cryosparc/P10/J315/cryosparc_P10_J315_009_particles.cs /path/to/cryosparc/P10/J315/P10_J315_passthrough_particles.cs from_csparc.star
-sed -i 's/particles.mrc/particles.mrcs/g' from_csparc.star
+csparc2star.py $PROJECT/$JOB/$JOB_$LASTITER_particles.cs $PROJECT/$JOB/$JOB_passthrough_particles.cs $PROJECT_$JOB.star
+sed -i 's/particles.mrc/particles.mrcs/g' $PROJECT_$JOB.star
 ```
 
 ## Missing parameters
