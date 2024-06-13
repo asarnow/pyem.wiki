@@ -1,3 +1,7 @@
+# This page is old
+
+See the [instructions for cryoSPARC 2+](https://github.com/asarnow/pyem/wiki/Export-from-cryoSPARC-v2) unless you are sure you are using cryoSPARC v0.6.5!
+
 ## Convert cryoSPARC metadata to Relion STAR format
 
 The command
