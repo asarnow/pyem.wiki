@@ -16,7 +16,7 @@ different 3D pose representations. More information for specific use cases may b
 
 ***
 
-##### Table of Contents
+## Table of Contents
 + [Add particle extraction parameters](#add-particle-extraction-parameters)
 + [Add path for single-stack data](#add-path-for-single-stack-data)
 + [Understanding classification results](#understanding-classification-results)
