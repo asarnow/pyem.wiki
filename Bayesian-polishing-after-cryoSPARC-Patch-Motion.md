@@ -1,3 +1,7 @@
+# Method -1: Use reference-based motion correction in cryoSPARC
+
+A "reference-based motion correction" job has been introduced in cryoSPARC, which is similar to Bayesian particle polishing in Relion. Consider giving it a try!
+
 # Method 0: Use Relion instead
 
 The most surefire way to run Bayesian polishing is to use Relion's own motion correction implementation (aka RelionCorr).
@@ -13,7 +17,7 @@ This is the only way to use local (patch) motion trajectories rather than whole-
  * Always run one extra round of 2D classification after Bayesian polishing
  * For me polishing usually improve the resolution by ~0.1-0.2Å over Patch Motion, but RelionCorr usually gives ~0.2Å worse resolution than Patch Motion
 
-# Movie export function
+# Movie export with csparc2star.py
 
 In order to export per-movie .star files, `csparc2star.py` has a new set of arguments.
  * `--movie` will output in per-movie .star files instead of a particle or micrograph star file
@@ -31,19 +35,23 @@ The micrographs.star file can also be created after the fact with `mcstar.py`.
 
 # Method 1: cryoSPARC project paths
 
-Here we use paths from within the cryoSPARC project. This is the simplest method as long we can reference files directly in the cryoSPARC project.
+Here we use paths from within the cryoSPARC project. This is the simplest method as long we can reference files directly in the cryoSPARC project. It's suitable if cryoSPARC is installed on a workstation or if you own your own cryoSPARC project directories.
 
 ```
 ln -s /path/to/cryosparc/P502 P502
 mkdir -p Star MovieExport/Movies Postprocess/j640
 csparc2star.py --movie P502/J616/J616_passthrough_exposure.cs P502/J616/exposures.cs MovieExport/corrected_mics.star MovieExport/Movies
-csparc2star.py --inverty P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640.star
+csparc2star.py --inverty --flipy P502/J640_009_particles.cs P502/J640_passthrough_particles.cs Star/j640.star
 relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o PostProcess/j640/postprocess --molweight 480 --angpix 1.2645 --mtf_angpix 0.843 --auto_bfac --mask volume_mask_fsc.mrc
+# Now we can run Bayesian Polishing.
+# The inputs are the particle .star file, the corrected_micrographs.star, and the postprocess.star.
 ```
+
+Remember to run an extra round of 2D classification after Bayesian polishing!
 
 # Method 2: Relion-style paths
 
-This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location. It should work with movies imported by Relion. (Though if you have run MotionCorr or Motioncor2 through Relion itself, there is no need for `--movies` - in that case you can always do polishing only using the exported particle coordinates and refinements).
+This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location. This method is suitable for a cluster installation where cryoSPARC projects are owned by another user or are treated differently from other use files.
 
 ```
 # Make a new relion project dir (if necessary).
@@ -74,3 +82,5 @@ relion_postprocess --i Maps/J640_009_volume_map_half_A.mrc --i2 Maps/J640_009_vo
 # Now we can run Bayesian Polishing.
 # The inputs are the particle .star file, the corrected_micrographs.star, and the postprocess.star.
 ```
+
+Remember to run an extra round of 2D classification after Bayesian polishing!
