@@ -18,7 +18,7 @@ See below for more details.
 ***
 
 ##### Table of Contents
-+ [Relion project setup](#relion-project)
++ [Relion project setup](#relion-project-setup)
 + [Missing parameters](#missing-parameters)
 + [Add path for single-stack data](#add-path-for-single-stack-data)
 + [Understanding classification results](#understanding-classification-results)
