@@ -12,7 +12,7 @@ A "reference-based motion correction" job has been introduced in cryoSPARC, whic
 # Method 0: Use Relion instead
 
 The most surefire way to run Bayesian polishing is to use Relion's own motion correction implementation (aka RelionCorr).
-This is the only way to use local (patch) motion trajectories rather than whole-frame trajectories to initialize Bayesian polishing.
+*This is the only way to use local (patch) motion trajectories rather than whole-frame trajectories to initialize Bayesian polishing*.
 
  * Run Relion MotionCorr job using "Relion's own implementation"
  * Export particles with `csparc2star.py --inverty --flipy --strip-uid --micrograph-path <MotionCorr output dir>`
