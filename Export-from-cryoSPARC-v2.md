@@ -7,9 +7,11 @@ csparc2star.py particles.cs passthrough_particles.cs particles.star
 ```
 
 will convert metadata from a cryoSPARC job to the Relion STAR format.
-By default particle coordinates will be transformed for extraction in Relion. If the coordinates will be used in cryoSPARC (e.g. after importing particles selected with Class3D) then you must use `--inverty`. If the particle coordinates, alignments, or CTF values obtained from cryoSPARC Patch Motion outputs will be used with Relion on RelionCorr or MotionCor3 outputs, which are upside-down, then you must use both `--inverty` (to adjust the coordinates) and `--flipy` (to adjust alignments and CTF values).
 
-The program can also create micrograph .star files from cryoSPARC jobs with exposure outputs.
+* By default particle coordinates will be transformed for extraction in Relion
+* If the coordinates will be used in cryoSPARC (e.g. after importing particles selected with Class3D) then you must use `--inverty`
+* If the particle coordinates, alignments, or CTF values obtained from cryoSPARC Patch Motion outputs will be used with Relion on RelionCorr or MotionCor3 outputs, which are upside-down, then you must use both `--inverty` (to adjust the coordinates) and `--flipy` (to adjust alignments and CTF values)
+* The program can also create micrograph .star files from cryoSPARC jobs with exposure outputs.
 
 See below for more details.
 
