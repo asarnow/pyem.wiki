@@ -1,4 +1,8 @@
-##Frealign
+## Table of Contents
++ [Frealign](#Frealign)
++ [CTFFIND4](#CTFFIND4)
+
+## Frealign
 
 The program `par2star.py` converts .par files from cisTEM, FrealignX, or Frealign 9 to Relion .star files.
 
