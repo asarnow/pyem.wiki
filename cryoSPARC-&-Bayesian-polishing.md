@@ -2,8 +2,8 @@
 + [Method -1: Use cryoSPARC](#method--1-use-cryosparc)
 + [Method 0: Use Relion instead](#method-0-use-relion-instead)
 + [Export movies with csparc2star.py](#movie-export-with-csparc2star.py)
-+ [Method 1: In a cryoSPARC project](#method-1-cryosparc-project-paths)
-+ [Method 2: In a separate Relion project](#method-2-relion-style-paths)
+  + [Method 1: In a cryoSPARC project](#method-1-cryosparc-project-paths)
+  + [Method 2: In a separate Relion project](#method-2-relion-style-paths)
 
 # Method -1: Use cryoSPARC
 
@@ -40,7 +40,7 @@ CTF parameters may not be stored in the same .cs file as the motion correction p
 
 The micrographs.star file can also be created after the fact with `mcstar.py`.
 
-# Method 1: cryoSPARC project paths
+## Method 1: cryoSPARC project paths
 
 Here we use paths from within the cryoSPARC project. This is the simplest method as long we can reference files directly in the cryoSPARC project. It's suitable if cryoSPARC is installed on a workstation or if you own your own cryoSPARC project directories.
 
@@ -56,7 +56,7 @@ relion_postprocess --i volume_map_half_A.mrc --i2 volume_map_half_B.mrc --o Post
 
 Remember to run an extra round of 2D classification after Bayesian polishing!
 
-# Method 2: Relion-style paths
+## Method 2: Relion-style paths
 
 This method works by creating a lot of symlinks to simplify the paths read by Relion. It's more complex than Method 1, but the paths are all contained within the project directory, and can use symlinks that point to any location. This method is suitable for a cluster installation where cryoSPARC projects are owned by another user or are treated differently from other use files.
 
