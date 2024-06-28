@@ -1,7 +1,7 @@
 # Table of Contents
 + [Method -1: Use cryoSPARC](#method--1-use-cryosparc)
 + [Method 0: Use Relion instead](#method-0-use-relion-instead)
-+ [Export movies with csparc2star.py](#movie-export-with-csparc2star.py)
++ [Export movies with csparc2star.py](#movie-export-with-csparc2star)
   + [Method 1: In a cryoSPARC project](#method-1-cryosparc-project-paths)
   + [Method 2: In a separate Relion project](#method-2-relion-style-paths)
 
@@ -24,7 +24,7 @@ The most surefire way to run Bayesian polishing is to use Relion's own motion co
  * Always run one extra round of 2D classification after Bayesian polishing
  * For me polishing usually improve the resolution by ~0.1-0.2Å over Patch Motion, but RelionCorr usually gives ~0.2Å worse resolution than Patch Motion
 
-# Movie export with csparc2star.py
+# Movie export with csparc2star
 
 In order to export per-movie .star files, `csparc2star.py` has a new set of arguments.
  * `--movie` will output in per-movie .star files instead of a particle or micrograph star file
